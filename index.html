@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我有一些點子</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- BACKGROUND -->
+  <div class="bg-sky"></div>
+  <div class="bg-sun"></div>
+  <div class="cloud c1"><div></div><div></div><div></div></div>
+  <div class="cloud c2"><div></div><div></div><div></div></div>
+  <div class="cloud c3"><div></div><div></div></div>
+  <div class="bg-mtn-back"></div>
+  <div class="bg-mtn-front">
+    <svg viewBox="0 0 1440 160" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="0,160 180,50 340,120 560,30 760,100 940,20 1140,90 1300,40 1440,80 1440,160" fill="#1B4332"/>
+      <polygon points="0,160 140,80 280,130 460,60 640,110 820,45 1000,100 1180,55 1320,85 1440,60 1440,160" fill="#2D6A4F" opacity="0.85"/>
+    </svg>
+  </div>
+  <div class="bg-sea">
+    <div class="sea-glint"></div>
+    <div class="wave wave1"></div>
+    <div class="wave wave2"></div>
+    <div class="wave wave3"></div>
+  </div>
+
+  <!-- APP -->
+  <div class="app-wrap">
+
+    <!-- LOGIN PAGE -->
+    <div id="page-login" class="screen active">
+      <div class="login-box">
+        <div class="login-logo">我有一些點子</div>
+        <h1 class="login-title">無聊？<br>有任務等你。</h1>
+        <p class="login-sub">每次只推薦一個，<br>敢不敢就做看看？</p>
+        <div class="login-form">
+          <input id="login-email" type="email" placeholder="電子郵件" class="input-field">
+          <input id="login-password" type="password" placeholder="密碼" class="input-field">
+          <div id="login-err" class="err-msg"></div>
+          <button onclick="doLogin()" class="btn-primary">進入冒險</button>
+          <button onclick="doRegister()" class="btn-ghost">第一次來？註冊帳號</button>
+          <button onclick="doAdminLogin()" class="btn-admin">管理員登入</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN APP -->
+    <div id="page-app" class="screen">
+
+      <!-- TOPBAR -->
+      <div class="topbar">
+        <div class="topbar-logo">我有一些點子</div>
+        <div class="topbar-right">
+          <span id="topbar-name" class="topbar-name"></span>
+          <button onclick="doLogout()" class="btn-logout">登出</button>
+        </div>
+      </div>
+
+      <!-- CONTENT -->
+      <div class="content">
+
+        <!-- HOME -->
+        <div id="tab-home" class="tab active">
+          <div class="home-hero">
+            <p id="home-greeting" class="home-greeting"></p>
+            <h2 class="home-headline">今天要做什麼？<br><span>讓任務決定。</span></h2>
+            <button onclick="openAdventure()" class="btn-adventure">開始冒險</button>
+            <p class="home-hint">按下去，看看今天的任務是什麼</p>
+          </div>
+        </div>
+
+        <!-- MY LIST -->
+        <div id="tab-mine" class="tab">
+          <div class="section-title">我的清單</div>
+          <div id="my-tasks-list"></div>
+        </div>
+
+        <!-- ADD TASK -->
+        <div id="tab-add" class="tab">
+          <div class="section-title">投稿任務</div>
+          <div class="form-wrap">
+            <div class="warn-box">⚠️ 請勿違背善良風俗、腥羶色內容。請自行約束，所有任務須經後台審核才會上線。</div>
+            <div class="field-group">
+              <label>任務內容</label>
+              <textarea id="new-content" placeholder="例如：去一家從沒去過的咖啡店坐一個小時..."></textarea>
+            </div>
+            <div class="field-group">
+              <label>任務期限</label>
+              <input type="date" id="new-deadline">
+            </div>
+            <button onclick="submitTask()" class="btn-primary">送出審核 →</button>
+          </div>
+        </div>
+
+        <!-- ADMIN -->
+        <div id="tab-admin" class="tab">
+          <div class="section-title">後台管理</div>
+          <div class="admin-section">
+            <div class="admin-section-title">待審區</div>
+            <div id="pending-list"></div>
+          </div>
+          <div class="admin-section">
+            <div class="admin-section-title">公共任務池</div>
+            <div id="pool-list"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- BOTTOM NAV -->
+      <nav class="bottom-nav" id="bottom-nav"></nav>
+
+    </div>
+
+    <!-- TASK OVERLAY -->
+    <div id="task-overlay" class="overlay">
+      <div class="overlay-inner">
+        <div class="overlay-header">
+          <button onclick="closeAdventure()" class="btn-back">← 返回</button>
+          <span class="overlay-label">今日冒險</span>
+        </div>
+        <div id="dare-banner" class="dare-banner" style="display:none">😤 敢不敢先做再說？</div>
+        <div id="task-card" class="task-card">
+          <div class="t-label">你的任務</div>
+          <div id="task-content" class="t-content"></div>
+          <div id="task-deadline" class="t-deadline"></div>
+        </div>
+        <div class="btn-row">
+          <button onclick="skipTask()" class="btn-skip">跳過</button>
+          <button onclick="acceptTask()" class="btn-accept">接受任務</button>
+        </div>
+        <div id="skip-counter" class="skip-counter"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Firebase -->
+  <script type="module" src="js/firebase-config.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

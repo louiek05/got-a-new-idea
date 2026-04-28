@@ -1,0 +1,22 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 任務池：任何登入用戶可讀取已審核的任務，只有管理員可以更新/刪除
+    match /tasks/{taskId} {
+      allow read: if request.auth != null && resource.data.status == 'approved';
+      allow read: if request.auth != null && request.auth.uid == 'YOUR_ADMIN_UID';
+      allow create: if request.auth != null
+        && request.resource.data.status == 'pending'
+        && request.resource.data.content is string
+        && request.resource.data.content.size() > 0
+        && request.resource.data.deadline is string;
+      allow update, delete: if request.auth != null && request.auth.uid == 'YOUR_ADMIN_UID';
+    }
+
+    // 用戶的我的任務：只有本人可以讀寫
+    match /users/{userId}/myTasks/{taskId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}
